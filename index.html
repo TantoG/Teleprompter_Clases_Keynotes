@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teleprompter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="teleprompter-container">
+        <div class="clock-container">
+            <div class="clock-box">
+                <div class="clock-label">Hora Actual</div>
+                <div id="current-time-clock"></div>
+            </div>
+            <div class="clock-box">
+                <div class="clock-label">Módulo en Curso</div>
+                <div id="module-elapsed-clock"></div>
+            </div>
+            <div class="clock-box">
+                <div class="clock-label">Fin de Módulo</div>
+                <div id="module-remaining-clock"></div>
+            </div>
+            <div class="clock-box" id="programmable-timer-box">
+                <div class="clock-label">Timer</div>
+                <div id="programmable-timer-clock"></div>
+            </div>
+        </div>
+        <div class="programmable-timer-controls">
+            <input type="number" id="timer-input" placeholder="Minutos">
+            <button id="start-timer-btn">Iniciar Timer</button>
+            <button id="stop-timer-btn">Detener Timer</button>
+            <button id="reset-timer-btn">Resetear Timer</button>
+            <button class="timer-preset-btn" data-minutes="5">5 min</button>
+            <button class="timer-preset-btn" data-minutes="10">10 min</button>
+            <button class="timer-preset-btn" data-minutes="15">15 min</button>
+        </div>
+        <div class="topic-display">
+            <div class="current-topic">
+                <p id="current-topic-title">---</p>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="next-topic">
+            <p id="next-topic-p">Próximo tema: ---</p>
+        </div>
+        <div class="controls-container">
+            <button id="play-pause-btn">Play</button>
+            <button id="reset-btn">Reset</button>
+            <button id="test-btn">TEST</button>
+        </div>
+        <div class="topic-manager">
+            <h3>Gestor de Temas</h3>
+            <div class="manual-add">
+                <input type="text" id="topic-title-input" placeholder="Título del tema">
+                <input type="number" id="topic-duration-input" placeholder="Duración (MINUTOS)">
+                <button id="add-topic-btn">Agregar Tema</button>
+            </div>
+            <div class="preset-controls">
+                <div class="dropdown">
+                    <button id="load-class-btn" class="dropbtn">Presets</button>
+                    <div id="class-dropdown" class="dropdown-content"></div>
+                </div>
+            </div>
+        </div>
+        <div class="topic-list">
+            <h3>Lista de Eventos</h3>
+            <table id="topic-table">
+                <thead>
+                    <tr>
+                        <th>C</th>
+                        <th>Nº</th>
+                        <th>Tema</th>
+                        <th>Duración</th>
+                        <th>Acciones <button id="clear-all-btn" class="delete-btn" title="Borrar todos los eventos">🗑️</button></th>
+                    </tr>
+                </thead>
+                <tbody id="topic-list-tbody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/palette.js"></script>
+    <script src="js/clock.js?v=1.1"></script>
+    <script src="js/topics.js"></script>
+    <script src="js/app.js?v=1.1"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        // Initialize the application after all scripts are loaded
+        startApp();
+    </script>
+</body>
+</html>
